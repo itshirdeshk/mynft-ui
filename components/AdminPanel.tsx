@@ -8,7 +8,6 @@ import { parseEther, formatEther } from 'viem'
 export function AdminPanel() {
   const { address } = useAccount()
   const [newMintPrice, setNewMintPrice] = useState('')
-  const [mintingEnabled, setMintingEnabled] = useState(true)
   const [recipientAddress, setRecipientAddress] = useState('')
   const [tokenURI, setTokenURI] = useState('')
 
@@ -63,7 +62,7 @@ export function AdminPanel() {
         functionName: 'setMintPrice',
         args: [priceInWei],
       })
-    } catch (error) {
+    } catch {
       alert('Invalid price format')
     }
   }

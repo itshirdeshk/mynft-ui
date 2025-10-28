@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useAccount, useWriteContract, useWaitForTransactionReceipt, useReadContract } from 'wagmi'
 import { NFT_CONTRACT_ABI, NFT_CONTRACT_ADDRESS } from '@/lib/contract'
 import ImageUpload from './ImageUpload'
-import { parseEther, formatEther } from 'viem'
+import { formatEther } from 'viem'
 
 interface IPFSUploadResult {
   imageUrl: string
@@ -12,7 +12,7 @@ interface IPFSUploadResult {
 }
 
 export function MintNFT() {
-  const { address, isConnected } = useAccount()
+  const { isConnected } = useAccount()
   const [isUploading, setIsUploading] = useState(false)
   const [uploadResult, setUploadResult] = useState<IPFSUploadResult | null>(null)
   const [isMinting, setIsMinting] = useState(false)

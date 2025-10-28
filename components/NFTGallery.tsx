@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useAccount, useReadContract } from 'wagmi'
 import { NFT_CONTRACT_ABI, NFT_CONTRACT_ADDRESS } from '@/lib/contract'
+import Image from 'next/image'
 
 interface NFTMetadata {
   name: string
@@ -130,11 +131,11 @@ export function NFTGallery() {
       <div className="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-gray-200 hover:-translate-y-1">
         <div className="aspect-square relative bg-linear-to-br from-gray-50 to-gray-100">
           {nft.metadata?.image && !imageError ? (
-            <img
+            <Image
               src={nft.metadata.image}
               alt={nft.metadata.name || `NFT #${nft.tokenId}`}
-              
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              fill
+              className="object-cover group-hover:scale-105 transition-transform duration-300"
               onError={() => setImageError(true)}
             />
           ) : (

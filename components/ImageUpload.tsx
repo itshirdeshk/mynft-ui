@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useCallback } from 'react'
+import Image from 'next/image'
 
 // Pinata configuration
 const PINATA_JWT = process.env.NEXT_PUBLIC_PINATA_JWT || 'your-pinata-jwt-here'
@@ -94,7 +95,7 @@ export function ImageUpload({ onUploadComplete, onUploadStart, isUploading }: Im
         return result.IpfsHash
     }
 
-    const uploadJSONToPinata = async (jsonData: any, name: string): Promise<string> => {
+    const uploadJSONToPinata = async (jsonData: NFTMetadata, name: string): Promise<string> => {
         const response = await fetch('https://api.pinata.cloud/pinning/pinJSONToIPFS', {
             method: 'POST',
             headers: {
@@ -197,7 +198,7 @@ export function ImageUpload({ onUploadComplete, onUploadStart, isUploading }: Im
                 <div className="flex items-center justify-center w-full">
                     <label className="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100">
                         {preview ? (
-                            <img src={preview} alt="Preview" className="h-full w-full object-cover rounded-lg" />
+                            <Image src={preview} alt="Preview" width={256} height={256} className="h-full w-full object-cover rounded-lg" />
                         ) : (
                             <div className="flex flex-col items-center justify-center pt-5 pb-6">
                                 <svg className="w-8 h-8 mb-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
